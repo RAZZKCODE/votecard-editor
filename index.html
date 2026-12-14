@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html dir=ltr lang=en class="x-default-marker theme dark xo86nag x1yowkxt xntwwlm EHoceA">
+<meta charset=utf-8>
+<title>Voter card editor</title>
+<meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="details-form.css">
+<link rel="stylesheet" href="demo-card.css">
+
+
+
+
+
+<meta http-equiv=content-security-policy
+    content="default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' data:; script-src 'self' 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';">
+
+<body class="card-workspace">
+  <header class="workspace-header">
+    <div class="workspace-brand">
+      <span class="workspace-icon" aria-hidden="true"></span>
+      <h1>Voter card editor</h1>
+    </div>
+    <div class="card-downloads" role="group" aria-label="Download card">
+      <button type="button" class="card-button export-button" data-export="png" aria-label="Download PNG"><span class="download-icon" aria-hidden="true"></span>PNG</button>
+      <button type="button" class="card-button export-button" data-export="pdf" aria-label="Download PDF"><span class="download-icon" aria-hidden="true"></span>PDF</button>
+    </div>
+  </header>
+  <main class="card-layout">
+    <aside class="card-editor" id="card-editor" aria-labelledby="card-editor-title">
+      <div class="editor-heading">
+        <h2 id="card-editor-title">Card details</h2>
+        <span lang="hi">कार्ड विवरण</span>
+      </div>
+      <div class="editor-tabs" role="tablist" aria-label="Card details sections">
+        <button class="editor-tab" type="button" id="editor-tab-identity" role="tab" aria-controls="editor-panel-identity" aria-selected="true">Identity</button>
+        <button class="editor-tab" type="button" id="editor-tab-address" role="tab" aria-controls="editor-panel-address" aria-selected="false" tabindex="-1">Address</button>
+        <button class="editor-tab" type="button" id="editor-tab-photo" role="tab" aria-controls="editor-panel-photo" aria-selected="false" tabindex="-1">Photo</button>
+        <button class="editor-tab" type="button" id="editor-tab-data" role="tab" aria-controls="editor-panel-data" aria-selected="false" tabindex="-1">QR &amp; JSON</button>
+      </div>
+      <form id="details-form" novalidate>
+        <div class="editor-panels">
+          <div class="editor-panel" id="editor-panel-identity" role="tabpanel" aria-labelledby="editor-tab-identity">
+            <section class="form-section" aria-labelledby="identity-heading">
+          <h2 id="identity-heading">Identity details</h2>
+          <p class="panel-note">Hindi fields fill automatically from English and can be edited.</p>
+          <div class="field-grid">
+            <label class="field" data-wide="true">
+              <span>Voter ID number<small lang="hi">मतदाता पहचान संख्या</small></span>
+              <input name="voterId" type="text" autocomplete="off" placeholder="Enter ID number">
+            </label>
+            <label class="field">
+              <span>Full name<small lang="hi">पूरा नाम</small></span>
+              <input name="fullName" type="text" autocomplete="name">
+            </label>
+            <label class="field">
+              <span>Full name in Hindi<small lang="hi">पूरा नाम</small></span>
+              <input name="fullNameHindi" type="text" lang="hi" autocomplete="off">
+            </label>
+            <label class="field" data-wide="true">
+              <span>Relationship<small lang="hi">संबंध</small></span>
+              <select id="relationship" name="relationship">
+                <option value="father">पिता / Father</option>
+                <option value="husband">पति / Husband</option>
+              </select>
+            </label>
+            <label class="field">
+              <span id="relative-name-label">पिता का नाम / Father's name</span>
+              <input name="relativeName" type="text" autocomplete="off">
+            </label>
+            <label class="field">
+              <span id="relative-name-hindi-label">पिता का नाम (हिंदी) / Father's name (Hindi)</span>
+              <input name="relativeNameHindi" type="text" lang="hi" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Gender<small lang="hi">लिंग</small></span>
+              <select name="gender">
+                <option value="">चुनें / Select</option>
+                <option value="Female">महिला / Female</option>
+                <option value="Male">पुरुष / Male</option>
+                <option value="Other">अन्य / Other</option>
+                <option value="Prefer not to say">बताना नहीं चाहते / Prefer not to say</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Date of birth<small lang="hi">जन्म तिथि</small></span>
+              <input name="dateOfBirth" type="date" autocomplete="bday">
+            </label>
+          </div>
+        </section>
+          </div>
+          <div class="editor-panel" id="editor-panel-address" role="tabpanel" aria-labelledby="editor-tab-address" hidden>
+            <section class="form-section" aria-labelledby="address-heading">
+          <h2 id="address-heading">Address and constituency</h2>
+          <p class="panel-note">Hindi fields fill automatically from English and can be edited.</p>
+          <div class="field-grid">
+            <label class="field field-wide">
+              <span>Address<small lang="hi">पता</small></span>
+              <textarea name="address" rows="3" autocomplete="street-address"></textarea>
+            </label>
+            <label class="field field-wide">
+              <span>Address in Hindi<small lang="hi">पता</small></span>
+              <textarea name="addressHindi" rows="3" lang="hi" autocomplete="off"></textarea>
+            </label>
+            <label class="field">
+              <span>Constituency<small lang="hi">निर्वाचन क्षेत्र संख्या और नाम</small></span>
+              <input name="constituency" type="text" placeholder="e.g. 92 - Kheragarh">
+            </label>
+            <label class="field">
+              <span>Constituency in Hindi<small lang="hi">निर्वाचन क्षेत्र</small></span>
+              <input name="constituencyHindi" type="text" lang="hi" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Registration officer<small lang="hi">निर्वाचक रजिस्ट्रीकरण अधिकारी</small></span>
+              <input name="registrationOfficer" type="text">
+            </label>
+            <label class="field">
+              <span>Officer name in Hindi<small lang="hi">अधिकारी का नाम</small></span>
+              <input name="registrationOfficerHindi" type="text" lang="hi" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Download or issue date<small lang="hi">डाउनलोड या जारी करने की तारीख</small></span>
+              <input name="issueDate" type="date">
+            </label>
+            <label class="field">
+              <span>Voter helpline<small lang="hi">मतदाता हेल्पलाइन</small></span>
+              <input name="helpline" type="text" inputmode="tel">
+            </label>
+          </div>
+        </section>
+          </div>
+          <div class="editor-panel" id="editor-panel-photo" role="tabpanel" aria-labelledby="editor-tab-photo" hidden>
+            <section class="form-section" aria-labelledby="card-photo-title">
+          <h2 id="card-photo-title">Card photo</h2>
+          <label class="field upload-field">
+            <span>Replace photo<small lang="hi">फोटो बदलें</small></span>
+            <input id="card-photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="card-photo-format">
+            <small id="card-photo-format">JPG, PNG or WebP · Up to 15 MB</small>
+          </label>
+          <div id="card-photo-crop" class="card-photo-crop" hidden>
+            <canvas id="card-crop-preview" width="480" height="650" role="img" aria-label="Cropped photo preview"></canvas>
+            <div class="card-crop-controls">
+              <label>
+                <span>ज़ूम / Zoom <output id="card-crop-zoom-value" for="card-crop-zoom">100%</output></span>
+                <input id="card-crop-zoom" type="range" min="1" max="4" value="1" step="0.01">
+              </label>
+              <label>
+                <span>बाएँ / दाएँ · Left / right</span>
+                <input id="card-crop-x" type="range" min="-100" max="100" value="0" step="0.1">
+              </label>
+              <label>
+                <span>ऊपर / नीचे · Up / down</span>
+                <input id="card-crop-y" type="range" min="-100" max="100" value="0" step="0.1">
+              </label>
+              <button id="card-crop-reset" type="button" class="card-button">Reset crop</button>
+            </div>
+            <p>फ़ोटो खींचकर चेहरा सेट करें। / Drag the photo to position the face.</p>
+          </div>
+          <div class="card-photo-actions">
+            <button id="card-photo-reset" type="button" class="card-button" hidden>Restore original photo</button>
+            <p id="card-photo-status" class="card-action-status" role="status" hidden></p>
+          </div>
+        </section>
+          </div>
+          <div class="editor-panel" id="editor-panel-data" role="tabpanel" aria-labelledby="editor-tab-data" hidden>
+            <section class="form-section" aria-labelledby="encrypted-qr-title">
+          <h2 id="encrypted-qr-title">QR code</h2>
+          <p id="card-qr-help">QR अपने आप नाम और वोटर ID से बनता है। / The QR updates automatically using just the name and voter ID.</p>
+          <p id="card-qr-status" class="card-action-status" role="status" hidden></p>
+          <details class="qr-reader">
+            <summary>QR पढ़ें या पासवर्ड लगाएँ / Read QR or set a password</summary>
+            <label class="field">
+              <span>QR password (optional)<small lang="hi">QR पासवर्ड</small></span>
+              <input id="card-qr-password" type="password" autocomplete="off" aria-describedby="card-qr-password-help">
+            </label>
+            <p id="card-qr-password-help">इस ब्राउज़र में QR बिना पासवर्ड पढ़ें। दूसरे डिवाइस पर पढ़ने के लिए पासवर्ड भरकर Save दबाएँ। / Read automatic QR codes in this browser. To read one on another device, enter a password and save.</p>
+            <label class="field">
+              <span>Scanned text<small lang="hi">स्कैन से मिला टेक्स्ट</small></span>
+              <textarea id="card-qr-token" rows="2" spellcheck="false"></textarea>
+            </label>
+            <button type="button" class="card-button" id="card-qr-read">Decrypt QR</button>
+            <pre id="card-qr-output" role="status" hidden></pre>
+          </details>
+        </section>
+        <details class="card-json-editor">
+          <summary>Edit JSON</summary>
+          <p id="card-json-help">फ़ॉर्म और JSON साथ अपडेट होते हैं। / The form and JSON stay in sync.</p>
+          <textarea id="card-json-input" aria-label="Card details JSON" aria-describedby="card-json-help card-json-error" spellcheck="false" rows="10" wrap="off">{
+  "Voter ID number / मतदाता पहचान संख्या": "DEMO0001",
+  "Full name / पूरा नाम": {
+    "English": "Sample Name",
+    "हिन्दी": "नमूना नाम"
+  },
+  "Father's name / पिता का नाम": {
+    "English": "Sample Relative",
+    "हिन्दी": "नमूना संबंधी"
+  },
+  "Gender / लिंग": "Other / अन्य",
+  "Date of birth / जन्म तिथि": "1990-01-01",
+  "Address / पता": {
+    "English": "100 Example Road, Sample City",
+    "हिन्दी": "१०० उदाहरण मार्ग, नमूना नगर"
+  },
+  "Constituency / निर्वाचन क्षेत्र": {
+    "English": "00 - Sample District",
+    "हिन्दी": "०० - नमूना जिला"
+  },
+  "Download date / डाउनलोड की तारीख": "2026-01-01"
+}</textarea>
+          <p id="card-json-error" role="status" hidden></p>
+        </details>
+          </div>
+        </div>
+        <div class="card-save-bar">
+          <button type="submit" class="card-button card-button-primary" id="card-save">Save / सहेजें</button>
+          <div class="save-feedback">
+            <p id="card-save-status" class="card-action-status" role="status" hidden></p>
+            <p class="save-note">Stored in this browser</p>
+          </div>
+        </div>
+      </form>
+    </aside>
+    <section class="card-preview" aria-labelledby="card-preview-title">
+      <div class="preview-toolbar">
+        <h2 id="card-preview-title"><span class="live-dot" aria-hidden="true"></span>Live preview</h2>
+        <p class="card-action-status" id="card-export-status" role="status" hidden></p>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-sheet">
+          <div class="preview-sides"><span>Front</span><span>Back</span></div>
+      <div id="card-artwork">
+        <div class="o2Yl2g demo-canvas">
+          <div class="demo-sides">
+            <section class="demo-side" aria-label="Demo card front">
+              <h3>Voter card sample <span>DEMO</span></h3>
+              <div class="demo-front-content">
+                <img data-card-photo="primary" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAGGCAIAAABUpMskAAAFb0lEQVR42u3d0XGkSgxAUdE1eZEIMUwwxEAiJEICZMCXU7CrDIWkc77fh2n1HTHerbfTcV4B3GM4AhAYCAwQGAgMBAYIDAQGAgMEBgIDgQECA4GBwACBgcBAYIDAQGCAwEBgIDBAYCAwEBggMBAYCAwQGAgMBAYIDAQGAgMEBgIDBAYCA4EBAgOBgcAAgYHAQGCAwEBgIDBAYCAwEBggMBAYIDAQGAgMEBgIDAQGCAwEBgIDBAYv9HEEb7Zu+2/+s+8yO6t3mo7zcgrpitKbwHg0KrEJjEfTkpnAdPU0pQlMWjITGDnTkln4czB1df6pbDCqXWKrzAZTl59TYKS9tRrziuiyel20wdSVfBVYZQJzOz2FwNTlWRCYG6kxgbmLnktg6vJ0CAwE5gPeMwpMXW1unsYE5s55XoGBwPBx7qkF5p55doGBwPAR7gQEBgLz4e0cEBgIDATmvchpIDAQmA9sZyIwQGAgMBCYLxu+bDgZgYHAQGCAwEBgvsc7H4EBAgOBAQIDgYHAAIGBwEBggMBAYCAwQGD3+C6zQ3A+AgOBgcAAgYHAfI93MgIDBAYCAwTmy4YzERgIzAe200BgIDAQmPci5+AcBAYC8+HtBAQGCMxHuGcXmHvmqQUGCMzHuecVmDvnSQWGm6cugYHALDFPh8DcQnUJzF30RAKj4I1Ul8DcS08hMI35+XubjvNyCndYt11a2GDuq7oEpjE/p1dE0r0uSssGs8rUZYORapVJS2Ayk5bASFKargQmM2kJjAyxiUpg/GdvihIYhD8HAwQGAgMEBgIDgQECA4GBwACBgcBAYIDAQGAgMEBgIDAQGCAwEBgIzBGAwCCljyMI//gD4f+LKCfJCUxR4R80Q2CiEpvAdKU0gekq/Iu4CExaMhOYtGQmMF2hNIFJS2bhr0qpy+nZYC4HVpnApCUzr4jqcrY2mPFjldlg6nLaNphh03iVDXXh/AVmuqbgFdFQ8brYcIOpy1wEZooaE5j5YUYCU5dJCczMqD+vYVqYmsDUpTGBmRAmWDgwdZmjwEyFRtMc5oGZCkxdGhMYUCww68sSE5jTp+mUh3PHrAUGAvORhokXCExdGhMYkDAw68sSE5jzxR3wiggCs77IexNsMBCY9UXO+zCcJhqzwcArovWFu2GDgcBAYN4BcENsMBCY9UXBe2KDQcvArC8K3BYbDAQGAvN+iDtjg4HAQGDeD3FzbDAQGAgMyB2YL2BUuj82GAgMBAYIDLoG5jccFLtFNhgIDAQGCAwEBgILv0Ik/CLRBgOBgcAAgYHAQGCAwEBgIDBAYCAwEBggMBAYIDAQGAgMEBgIDAQGCAwEBgIDBAYCA4EBAgOBgcCA+oF9l9k8KHaXbDAQGAgMEBgIDAQWfpFI+BWiDQYCA4EBAgOB+T0H5e+PDQYCA4EBCQLzNYwyN8cGA4GBwLwl4s7YYCAwEJi3RNwWGwwEZolR8Z7YYNA4MEuM1DfEBgOBgcC8JeJu2GAgMEuMErdiOE3UJTDwiuhDCzfBBgOBWWJUuAPD+WL6AgOviD7GMPcaG0xj6hIYeEX0kYZZC0xj6hKY08d8fQcDgVliFJjsMAnMVGAaU5fATAVzrP1LDo2ZoMBMiC6zG+aEqQnMtNQlMDPDpFr9TQ6NmZHAzE9dAjNFzOXvpuO8+kx03XbXWlo2mLmagsBMF+fvFdHrorRsMPN22jaYVYa0bDA3wNnaYFaZtAQmM6TlFdH9cHo2mFUmLYGhNF0JTGbSEpjMpIXAlKYrgSlNVwKjTmyiEpjeFCUwXpmcnAQG4a9KAQIDgYHAAIGBwEBggMBAYCAwQGAgMBAYIDAQGCAwEBgIDBAYCAwEBggMXuEHWRheze8ZKMsAAAAASUVORK5CYII=" alt="Cardholder photo">
+                <div class="demo-identity">
+                  <strong class="demo-id" data-card-field="voterId"></strong>
+                  <span data-card-field="nameEnglish"></span>
+                  <span data-card-field="nameHindi" lang="hi"></span>
+                  <span data-card-field="relativeEnglish"></span>
+                  <span data-card-field="relativeHindi" lang="hi"></span>
+                  <span data-card-field="gender"></span>
+                  <span data-card-field="birthDate"></span>
+                </div>
+              </div>
+              <footer>DEMO · Sample card for editing</footer>
+            </section>
+            <section class="demo-side" aria-label="Demo card back">
+              <h3>Card details <span>DEMO</span></h3>
+              <div class="demo-back-content">
+                <div class="demo-qr">
+                  <img id="card-qr-image" alt="Card QR code" hidden>
+                  <strong data-card-field="voterId"></strong>
+                </div>
+                <div class="demo-address">
+                  <span data-card-field="addressEnglish"></span>
+                  <span data-card-field="addressHindi" lang="hi"></span>
+                  <span data-card-field="officerEnglish"></span>
+                  <span data-card-field="officerHindi" lang="hi"></span>
+                  <span data-card-field="issueDate"></span>
+                  <span class="demo-helpline">Helpline <span data-card-field="helpline"></span></span>
+                </div>
+                <img data-card-photo="thumbnail" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAGGCAIAAABUpMskAAAFb0lEQVR42u3d0XGkSgxAUdE1eZEIMUwwxEAiJEICZMCXU7CrDIWkc77fh2n1HTHerbfTcV4B3GM4AhAYCAwQGAgMBAYIDAQGAgMEBgIDgQECA4GBwACBgcBAYIDAQGCAwEBgIDBAYCAwEBggMBAYCAwQGAgMBAYIDAQGAgMEBgIDBAYCA4EBAgOBgcAAgYHAQGCAwEBgIDBAYCAwEBggMBAYIDAQGAgMEBgIDAQGCAwEBgIDBAYv9HEEb7Zu+2/+s+8yO6t3mo7zcgrpitKbwHg0KrEJjEfTkpnAdPU0pQlMWjITGDnTkln4czB1df6pbDCqXWKrzAZTl59TYKS9tRrziuiyel20wdSVfBVYZQJzOz2FwNTlWRCYG6kxgbmLnktg6vJ0CAwE5gPeMwpMXW1unsYE5s55XoGBwPBx7qkF5p55doGBwPAR7gQEBgLz4e0cEBgIDATmvchpIDAQmA9sZyIwQGAgMBCYLxu+bDgZgYHAQGCAwEBgvsc7H4EBAgOBAQIDgYHAAIGBwEBggMBAYCAwQGD3+C6zQ3A+AgOBgcAAgYHAfI93MgIDBAYCAwTmy4YzERgIzAe200BgIDAQmPci5+AcBAYC8+HtBAQGCMxHuGcXmHvmqQUGCMzHuecVmDvnSQWGm6cugYHALDFPh8DcQnUJzF30RAKj4I1Ul8DcS08hMI35+XubjvNyCndYt11a2GDuq7oEpjE/p1dE0r0uSssGs8rUZYORapVJS2Ayk5bASFKargQmM2kJjAyxiUpg/GdvihIYhD8HAwQGAgMEBgIDgQECA4GBwACBgcBAYIDAQGAgMEBgIDAQGCAwEBgIzBGAwCCljyMI//gD4f+LKCfJCUxR4R80Q2CiEpvAdKU0gekq/Iu4CExaMhOYtGQmMF2hNIFJS2bhr0qpy+nZYC4HVpnApCUzr4jqcrY2mPFjldlg6nLaNphh03iVDXXh/AVmuqbgFdFQ8brYcIOpy1wEZooaE5j5YUYCU5dJCczMqD+vYVqYmsDUpTGBmRAmWDgwdZmjwEyFRtMc5oGZCkxdGhMYUCww68sSE5jTp+mUh3PHrAUGAvORhokXCExdGhMYkDAw68sSE5jzxR3wiggCs77IexNsMBCY9UXO+zCcJhqzwcArovWFu2GDgcBAYN4BcENsMBCY9UXBe2KDQcvArC8K3BYbDAQGAvN+iDtjg4HAQGDeD3FzbDAQGAgMyB2YL2BUuj82GAgMBAYIDLoG5jccFLtFNhgIDAQGCAwEBgILv0Ik/CLRBgOBgcAAgYHAQGCAwEBgIDBAYCAwEBggMBAYIDAQGAgMEBgIDAQGCAwEBgIDBAYCA4EBAgOBgcCA+oF9l9k8KHaXbDAQGAgMEBgIDAQWfpFI+BWiDQYCA4EBAgOB+T0H5e+PDQYCA4EBCQLzNYwyN8cGA4GBwLwl4s7YYCAwEJi3RNwWGwwEZolR8Z7YYNA4MEuM1DfEBgOBgcC8JeJu2GAgMEuMErdiOE3UJTDwiuhDCzfBBgOBWWJUuAPD+WL6AgOviD7GMPcaG0xj6hIYeEX0kYZZC0xj6hKY08d8fQcDgVliFJjsMAnMVGAaU5fATAVzrP1LDo2ZoMBMiC6zG+aEqQnMtNQlMDPDpFr9TQ6NmZHAzE9dAjNFzOXvpuO8+kx03XbXWlo2mLmagsBMF+fvFdHrorRsMPN22jaYVYa0bDA3wNnaYFaZtAQmM6TlFdH9cHo2mFUmLYGhNF0JTGbSEpjMpIXAlKYrgSlNVwKjTmyiEpjeFCUwXpmcnAQG4a9KAQIDgYHAAIGBwEBggMBAYCAwQGAgMBAYIDAQGCAwEBgIDBAYCAwEBggMXuEHWRheze8ZKMsAAAAASUVORK5CYII=" alt="Cardholder thumbnail">
+              </div>
+              <footer>DEMO · Sample card for editing</footer>
+            </section>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="editor-ui.js" defer></script>
+  <script src="details-form.js" defer></script>
+  <script src="vendor/qrcode.js" defer></script>
+  <script src="vendor/html2canvas.min.js" defer></script>
+  <script src="vendor/jspdf.umd.min.js" defer></script>
+  <script src="card-actions.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+
