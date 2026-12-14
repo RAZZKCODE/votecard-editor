@@ -314,3 +314,28 @@ html:has(.card-workspace) {
   .editor-heading, .editor-panel, .card-save-bar { padding-right: 14px; padding-left: 14px; }
   .editor-tabs { margin-right: 10px; margin-left: 10px; }
 }
+
+.card-readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.blank-qr {
+  display: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed #a9b8ce;
+  border-radius: 9px;
+  background: #f6f8fdbb;
+}
+
+#card-qr-image[hidden] + .blank-qr {
+  display: block;
+}

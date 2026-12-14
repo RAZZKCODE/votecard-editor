@@ -145,7 +145,8 @@
   function fillForm(details) {
     const husband = isHusband(details);
     inputs.voterId.value = text(details[keys.voterId]);
-    inputs.relationship.value = husband ? 'husband' : 'father';
+    const hasBlankRelationship = Object.hasOwn(details, keys.relationship) && !text(details[keys.relationship]);
+    inputs.relationship.value = hasBlankRelationship ? '' : husband ? 'husband' : 'father';
     updateRelationshipLabels();
     fillLanguages('relativeName', details[husband ? keys.husband : keys.father]);
     for (const [name, key] of Object.entries(bilingualFields)) {
@@ -171,7 +172,7 @@
       details[bilingualFields[baseName]] = readLanguages(baseName);
     } else if (name === 'relationship' || baseName === 'relativeName') {
       const husband = inputs.relationship.value === 'husband';
-      details[keys.relationship] = husband ? 'Husband / पति' : 'Father / पिता';
+      details[keys.relationship] = inputs.relationship.value === '' ? '' : husband ? 'Husband / पति' : 'Father / पिता';
       details[husband ? keys.husband : keys.father] = readLanguages('relativeName');
       delete details[husband ? keys.father : keys.husband];
       updateRelationshipLabels();
